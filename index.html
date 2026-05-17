@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRAVIS JAPAN FAN ARCHIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Sans+JP:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#C9A84C; --gold-l:#E8CC80; --gold-d:#7A6230;
+  --black:#080808; --s1:#0F0F0F; --s2:#161616; --s3:#1E1E1E; --s4:#242424;
+  --border:rgba(201,168,76,0.15); --border-b:rgba(201,168,76,0.4);
+  --text:#E8E0D0; --text-d:#8A8070; --text-dd:#504840;
+  --red:#C84444; --blue:#4488CC; --stage:#C87050;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--black);color:var(--text);font-family:'Noto Sans JP',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 80% 10%,rgba(201,168,76,0.06) 0%,transparent 60%),radial-gradient(ellipse 40% 60% at 10% 80%,rgba(201,168,76,0.04) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+/* STARS */
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;width:1px;height:1px;background:var(--gold);border-radius:50%;opacity:0;animation:twinkle var(--dur) ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(1)}50%{opacity:var(--mo);transform:scale(2)}}
+
+/* HEADER */
+header{position:relative;z-index:10;text-align:center;padding:32px 20px 0;border-bottom:1px solid var(--border)}
+.h-eye{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:6px;color:var(--gold-d);margin-bottom:8px}
+.h-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,10vw,74px);letter-spacing:8px;background:linear-gradient(135deg,#fff 0%,var(--gold-l) 40%,var(--gold) 70%,#fff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.h-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--gold-d);letter-spacing:3px;margin-top:5px;margin-bottom:24px}
+
+/* TAB BAR */
+.tab-bar{display:flex;overflow-x:auto;scrollbar-width:none;background:var(--s1);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-btn{flex:0 0 auto;background:none;border:none;color:var(--text-d);font-family:'Noto Sans JP',sans-serif;font-size:11px;letter-spacing:2px;padding:13px 16px;cursor:pointer;position:relative;transition:color 0.25s;white-space:nowrap}
+.tab-btn::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform 0.3s}
+.tab-btn.active{color:var(--gold-l)}
+.tab-btn.active::after{transform:scaleX(1)}
+
+/* CONTENT */
+.tab-content{display:none;position:relative;z-index:1;padding:20px 14px 50px;max-width:720px;margin:0 auto;animation:fadeUp 0.3s ease}
+.tab-content.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION TITLE */
+.sec{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sec-t{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;color:var(--gold)}
+.sec-line{flex:1;height:1px;background:var(--border)}
+
+/* CARD BASE */
+.card{background:var(--s2);border:1px solid var(--border);border-radius:2px;padding:15px;margin-bottom:10px;position:relative;transition:border-color 0.2s,background 0.2s}
+.card.clickable{cursor:pointer}
+.card.clickable:hover{border-color:var(--border-b);background:var(--s3)}
+.card.clickable::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);opacity:0;transition:opacity 0.2s}
+.card.clickable:hover::before{opacity:1}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:5px}
+.card-title{font-size:14px;font-weight:500;line-height:1.4}
+.card-meta{font-size:11px;color:var(--text-d);margin-top:2px}
+.card-body{font-size:12px;color:#A09888;line-height:1.8;margin-top:8px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:10px;padding:2px 7px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;color:var(--text-d)}
+
+/* BADGE */
+.badge{font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:2px;padding:3px 7px;border:1px solid var(--gold-d);color:var(--gold);white-space:nowrap;border-radius:1px;flex-shrink:0}
+.badge.stage{border-color:#7A4430;color:var(--stage)}
+.badge.upcoming{border-color:#446644;color:#88CC88}
+
+/* BTN ADD */
+.btn-add{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--border-b);color:var(--gold);font-family:'Noto Sans JP',sans-serif;font-size:12px;letter-spacing:2px;padding:10px 18px;cursor:pointer;transition:background 0.2s,border-color 0.2s;border-radius:1px;margin-bottom:14px;width:100%;justify-content:center}
+.btn-add:hover{background:rgba(201,168,76,0.08);border-color:var(--gold)}
+
+/* ── SCHEDULE ── */
+.sch-toggle{display:flex;background:var(--s2);border:1px solid var(--border);border-radius:2px;margin-bottom:16px;overflow:hidden}
+.sch-tog-btn{flex:1;background:none;border:none;color:var(--text-d);font-family:'Noto Sans JP',sans-serif;font-size:11px;letter-spacing:2px;padding:10px;cursor:pointer;transition:background 0.2s,color 0.2s}
+.sch-tog-btn.active{background:rgba(201,168,76,0.12);color:var(--gold-l)}
+
+.sch-empty{text-align:center;padding:40px 20px;font-size:12px;color:var(--text-d)}
+.sch-list-item{display:flex;align-items:center;gap:12px;background:var(--s2);border:1px solid var(--border);border-radius:2px;padding:13px 14px;margin-bottom:8px;cursor:pointer;transition:border-color 0.2s,background 0.2s}
+.sch-list-item:hover{border-color:var(--border-b);background:var(--s3)}
+.sch-date-block{text-align:center;min-width:42px}
+.sch-date-m{font-size:10px;color:var(--gold-d);letter-spacing:1px;text-transform:uppercase}
+.sch-date-d{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold);line-height:1}
+.sch-date-day{font-size:9px;color:var(--text-d)}
+.sch-info{flex:1}
+.sch-title{font-size:13px;font-weight:500}
+.sch-venue{font-size:11px;color:var(--text-d);margin-top:2px}
+.sch-divider{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:3px;color:var(--text-dd);padding:8px 0 4px;margin-top:4px}
+
+/* Calendar */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-nav-btn{background:none;border:1px solid var(--border);color:var(--text-d);width:32px;height:32px;cursor:pointer;font-size:14px;border-radius:1px;transition:border-color 0.2s,color 0.2s}
+.cal-nav-btn:hover{border-color:var(--gold-d);color:var(--gold)}
+.cal-month-lbl{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;color:var(--gold)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:14px}
+.cal-dl{text-align:center;font-size:9px;letter-spacing:1px;color:var(--text-d);padding:5px 0}
+.cal-day{min-height:48px;background:var(--s2);border:1px solid var(--border);border-radius:1px;padding:4px;transition:border-color 0.2s;position:relative}
+.cal-day.has-ev{border-color:var(--gold-d);cursor:pointer}
+.cal-day.has-ev:hover{border-color:var(--gold);background:var(--s3)}
+.cal-day.other .cal-dn{opacity:0.2}
+.cal-dn{font-size:10px;color:var(--text-d)}
+.cal-dots{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}
+.cal-dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.cal-dot.stage{background:var(--stage)}
+.cal-ev-mini{font-size:8px;color:var(--gold-l);line-height:1.3;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* ── TOUR ── */
+.tour-card{background:var(--s2);border:1px solid var(--border);border-radius:2px;margin-bottom:14px;overflow:hidden}
+.tour-hd{padding:14px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background 0.2s}
+.tour-hd:hover{background:var(--s3)}
+.tour-name{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--gold-l)}
+.tour-sub{font-size:11px;color:var(--text-d);margin-top:2px}
+.chevron{color:var(--gold-d);transition:transform 0.3s;font-size:12px}
+.chevron.open{transform:rotate(180deg)}
+.tour-body{display:none;border-top:1px solid var(--border)}
+.tour-body.open{display:block}
+
+.tour-section{padding:14px 16px;border-bottom:1px solid var(--border)}
+.tour-section-title{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:3px;color:var(--gold-d);margin-bottom:10px}
+
+/* Venue list */
+.venue-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:12px}
+.venue-row:last-child{border-bottom:none}
+.venue-date{font-family:'Bebas Neue',sans-serif;font-size:12px;color:var(--gold);min-width:80px}
+.venue-name{flex:1;color:var(--text-d)}
+
+/* Setlist */
+.setlist-ol{list-style:none;counter-reset:s}
+.setlist-ol li{counter-increment:s;display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:12px;color:#A09888}
+.setlist-ol li:last-child{border-bottom:none}
+.setlist-ol li::before{content:counter(s,decimal-leading-zero);font-family:'Bebas Neue',sans-serif;font-size:11px;color:var(--gold-d);min-width:22px}
+
+/* Goods grid */
+.goods-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.goods-card{background:var(--s3);border:1px solid var(--border);border-radius:2px;overflow:hidden}
+.goods-img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--s4);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-dd)}
+.goods-img-placeholder{width:100%;aspect-ratio:1;background:var(--s4);display:flex;align-items:center;justify-content:center;font-size:28px;opacity:0.3}
+.goods-info{padding:10px}
+.goods-name{font-size:12px;font-weight:500}
+.goods-price{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--gold);margin-top:3px}
+
+/* ── MY LOG ── */
+.filter-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:2px}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-chip{flex:0 0 auto;background:none;border:1px solid var(--border);color:var(--text-d);font-family:'Noto Sans JP',sans-serif;font-size:11px;padding:6px 12px;cursor:pointer;border-radius:20px;transition:all 0.2s;white-space:nowrap}
+.filter-chip.active{background:rgba(201,168,76,0.12);border-color:var(--gold);color:var(--gold-l)}
+
+.log-item{background:var(--s2);border:1px solid var(--border);border-radius:2px;padding:15px;margin-bottom:10px;cursor:pointer;transition:border-color 0.2s,background 0.2s;position:relative}
+.log-item:hover{border-color:var(--border-b);background:var(--s3)}
+.log-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);opacity:0;transition:opacity 0.2s}
+.log-item:hover::before{opacity:1}
+.log-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.log-title{font-size:14px;font-weight:500}
+.log-meta{font-size:11px;color:var(--text-d);margin-top:3px}
+.log-preview{font-size:12px;color:#A09888;margin-top:8px;line-height:1.7;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* ── DETAIL VIEW ── */
+.detail-view{display:none;position:fixed;inset:0;background:var(--black);z-index:300;overflow-y:auto;animation:fadeUp 0.3s ease}
+.detail-view.open{display:block}
+.detail-hd{position:sticky;top:0;background:rgba(8,8,8,0.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:13px 16px;display:flex;align-items:center;gap:12px;z-index:10}
+.detail-back{background:none;border:1px solid var(--border);color:var(--text-d);padding:7px 13px;font-family:'Noto Sans JP',sans-serif;font-size:11px;letter-spacing:1px;cursor:pointer;border-radius:1px;transition:all 0.2s}
+.detail-back:hover{border-color:var(--gold-d);color:var(--gold)}
+.detail-title{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:3px;color:var(--gold);flex:1}
+.detail-edit{background:none;border:1px solid var(--border-b);color:var(--gold);font-family:'Noto Sans JP',sans-serif;font-size:11px;letter-spacing:1px;padding:7px 13px;cursor:pointer;border-radius:1px;transition:background 0.2s}
+.detail-edit:hover{background:rgba(201,168,76,0.1)}
+.detail-body{padding:20px 16px 48px;max-width:720px;margin:0 auto}
+.d-sec{margin-bottom:26px}
+.d-sec-lbl{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:3px;color:var(--gold-d);border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:10px}
+.d-text{font-size:13px;color:#B0A898;line-height:1.9;white-space:pre-wrap}
+.d-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.d-meta{background:var(--s2);border:1px solid var(--border);border-radius:2px;padding:11px 13px}
+.d-meta-k{font-size:10px;letter-spacing:2px;color:var(--text-d);margin-bottom:3px}
+.d-meta-v{font-size:13px;font-weight:500}
+.xrepo-box{background:var(--s2);border-left:2px solid var(--gold-d);padding:12px 14px;border-radius:0 2px 2px 0;font-size:12px;color:var(--text-d);line-height:1.8;white-space:pre-wrap}
+
+/* ── ENGLISH ── */
+.en-card{background:var(--s2);border:1px solid var(--border);border-radius:2px;padding:15px;margin-bottom:10px}
+.en-type{font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:3px;margin-bottom:5px}
+.en-type.yt{color:var(--red)}.en-type.art{color:var(--gold)}.en-type.pc{color:var(--blue)}
+.en-title{font-size:14px;font-weight:500;margin-bottom:5px}
+.en-note{font-size:12px;color:var(--text-d);line-height:1.8}
+.en-url{font-size:11px;color:var(--gold-d);margin-top:7px;word-break:break-all}
+
+/* ── EXPEDITION ── */
+.area-card{background:var(--s2);border:1px solid var(--border);border-radius:2px;margin-bottom:12px;overflow:hidden}
+.area-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background 0.2s}
+.area-hd:hover{background:var(--s3)}
+.area-name{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:3px;color:var(--gold-l)}
+.area-count{font-size:11px;color:var(--text-d);margin-top:2px}
+.area-body{display:none;border-top:1px solid var(--border);padding:12px}
+.area-body.open{display:block}
+.spot-card{background:var(--s3);border:1px solid rgba(255,255,255,0.06);border-radius:2px;padding:11px 13px;margin-bottom:8px}
+.spot-type{font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:2px;color:var(--gold-d);margin-bottom:3px}
+.spot-name{font-size:13px;font-weight:500;margin-bottom:4px}
+.spot-detail{font-size:12px;color:var(--text-d);line-height:1.7}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:400;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--s2);border:1px solid var(--border-b);border-bottom:none;width:100%;max-width:600px;border-radius:4px 4px 0 0;padding:22px 18px 48px;animation:slideUp 0.3s ease;max-height:88vh;overflow-y:auto}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.modal-close{background:none;border:none;color:var(--text-d);font-size:18px;cursor:pointer}
+label{display:block;font-size:10px;letter-spacing:2px;color:var(--text-d);margin-bottom:5px;margin-top:13px}
+input,textarea,select{width:100%;background:var(--s3);border:1px solid var(--border);color:var(--text);font-family:'Noto Sans JP',sans-serif;font-size:13px;padding:10px 12px;border-radius:2px;outline:none;transition:border-color 0.2s;-webkit-appearance:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold-d)}
+textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-save{width:100%;margin-top:18px;background:var(--gold);border:none;color:var(--black);font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:4px;padding:13px;cursor:pointer;border-radius:1px;transition:background 0.2s}
+.btn-save:hover{background:var(--gold-l)}
+.btn-danger{background:none;border:1px solid #7A2222;color:#C84444;font-family:'Noto Sans JP',sans-serif;font-size:11px;letter-spacing:1px;padding:8px 16px;cursor:pointer;border-radius:1px;transition:background 0.2s;margin-top:8px;width:100%}
+.btn-danger:hover{background:rgba(200,68,68,0.1)}
+.img-upload-area{border:1px dashed var(--border-b);border-radius:2px;padding:20px;text-align:center;cursor:pointer;transition:background 0.2s;margin-top:6px}
+.img-upload-area:hover{background:rgba(201,168,76,0.05)}
+.img-upload-area input{display:none}
+.img-preview{width:80px;height:80px;object-fit:cover;border-radius:2px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<header>
+  <div class="h-eye">FAN ARCHIVE</div>
+  <div class="h-title">TRAVIS JAPAN</div>
+  <div class="h-sub">my personal universe</div>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('schedule',this)">SCHEDULE</button>
+  <button class="tab-btn" onclick="switchTab('tour',this)">TOUR</button>
+  <button class="tab-btn" onclick="switchTab('mylog',this)">MY LOG</button>
+  <button class="tab-btn" onclick="switchTab('english',this)">ENGLISH</button>
+  <button class="tab-btn" onclick="switchTab('expedition',this)">遠征</button>
+</div>
+
+<!-- ══ SCHEDULE ══ -->
+<div class="tab-content active" id="tab-schedule">
+  <div class="sch-toggle">
+    <button class="sch-tog-btn active" id="schListBtn" onclick="switchSchView('list')">LIST</button>
+    <button class="sch-tog-btn" id="schCalBtn" onclick="switchSchView('cal')">CALENDAR</button>
+  </div>
+
+  <div id="schListView">
+    <div class="sec"><div class="sec-t">UPCOMING</div><div class="sec-line"></div></div>
+    <div id="schUpcoming"></div>
+    <div class="sec" style="margin-top:18px"><div class="sec-t">PAST</div><div class="sec-line"></div></div>
+    <div id="schPast"></div>
+  </div>
+
+  <div id="schCalView" style="display:none">
+    <div class="cal-nav">
+      <button class="cal-nav-btn" onclick="chMon(-1)">‹</button>
+      <div class="cal-month-lbl" id="calLbl"></div>
+      <button class="cal-nav-btn" onclick="chMon(1)">›</button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div id="calDayDetail"></div>
+  </div>
+</div>
+
+<!-- ══ TOUR ══ -->
+<div class="tab-content" id="tab-tour">
+  <div class="sec"><div class="sec-t">TOUR / 公演</div><div class="sec-line"></div></div>
+  <button class="btn-add" onclick="openModal('mTour')">＋ ツアーを追加</button>
+  <div id="tourList"></div>
+</div>
+
+<!-- ══ MY LOG ══ -->
+<div class="tab-content" id="tab-mylog">
+  <div class="sec"><div class="sec-t">MY LOG</div><div class="sec-line"></div></div>
+  <button class="btn-add" onclick="openModal('mLog')">＋ 参戦記録を追加</button>
+
+  <!-- Filters -->
+  <div class="filter-row" id="logFilters">
+    <button class="filter-chip active" onclick="applyFilter('all',this)">すべて</button>
+  </div>
+  <div id="logFilterSub" class="filter-row" style="margin-top:-6px"></div>
+
+  <div id="logList"></div>
+</div>
+
+<!-- ══ ENGLISH ══ -->
+<div class="tab-content" id="tab-english">
+  <div class="sec"><div class="sec-t">ENGLISH CONTENT</div><div class="sec-line"></div></div>
+  <button class="btn-add" onclick="openModal('mEn')">＋ コンテンツを追加</button>
+  <div id="enList"></div>
+</div>
+
+<!-- ══ EXPEDITION ══ -->
+<div class="tab-content" id="tab-expedition">
+  <div class="sec"><div class="sec-t">遠征記録</div><div class="sec-line"></div></div>
+  <button class="btn-add" onclick="openModal('mExp')">＋ エリア / スポットを追加</button>
+  <div id="expList"></div>
+</div>
+
+<!-- ══ DETAIL VIEW ══ -->
+<div class="detail-view" id="detailView">
+  <div class="detail-hd">
+    <button class="detail-back" onclick="closeDetail()">← 戻る</button>
+    <div class="detail-title" id="detailTitle"></div>
+    <button class="detail-edit" onclick="openEditDetail()">編集</button>
+  </div>
+  <div class="detail-body" id="detailBody"></div>
+</div>
+
+<!-- ══════════ MODALS ══════════ -->
+
+<!-- Tour -->
+<div class="modal-overlay" id="mTour">
+  <div class="modal">
+    <div class="modal-title">ADD TOUR <button class="modal-close" onclick="closeModal('mTour')">✕</button></div>
+    <label>ツアー名</label><input id="t_name" placeholder="TRAVIS JAPAN LIVE TOUR 2025">
+    <div class="form-row">
+      <div><label>年</label><input id="t_year" type="number" placeholder="2025"></div>
+      <div><label>種別</label><select id="t_type"><option value="concert">コンサート</option><option value="stage">舞台</option></select></div>
+    </div>
+    <label>メモ</label><textarea id="t_note"></textarea>
+    <button class="btn-save" onclick="saveTour()">SAVE</button>
+  </div>
+</div>
+
+<!-- Add Venue to Tour -->
+<div class="modal-overlay" id="mVenue">
+  <div class="modal">
+    <div class="modal-title">ADD 会場 <button class="modal-close" onclick="closeModal('mVenue')">✕</button></div>
+    <input type="hidden" id="v_tourId">
+    <div class="form-row">
+      <div><label>日付</label><input type="date" id="v_date"></div>
+      <div><label>会場</label><input id="v_venue" placeholder="日本武道館"></div>
+    </div>
+    <label>メモ</label><textarea id="v_note" style="min-height:60px"></textarea>
+    <button class="btn-save" onclick="saveVenue()">SAVE</button>
+  </div>
+</div>
+
+<!-- Add Setlist -->
+<div class="modal-overlay" id="mSetlist">
+  <div class="modal">
+    <div class="modal-title">SETLIST <button class="modal-close" onclick="closeModal('mSetlist')">✕</button></div>
+    <input type="hidden" id="sl_tourId">
+    <label>曲順（1行1曲）</label>
+    <textarea id="sl_songs" style="min-height:200px" placeholder="Gimme Gimme&#10;Candy Kiss&#10;JUST DANCE!"></textarea>
+    <button class="btn-save" onclick="saveSetlist()">SAVE</button>
+  </div>
+</div>
+
+<!-- Add Goods -->
+<div class="modal-overlay" id="mGoods">
+  <div class="modal">
+    <div class="modal-title">ADD GOODS <button class="modal-close" onclick="closeModal('mGoods')">✕</button></div>
+    <input type="hidden" id="g_tourId">
+    <label>グッズ名</label><input id="g_name" placeholder="ツアーパンフレット">
+    <label>価格</label><input id="g_price" placeholder="¥3,500">
+    <label>写真</label>
+    <div class="img-upload-area" onclick="document.getElementById('g_img_input').click()">
+      <div style="font-size:12px;color:var(--text-d)">タップして画像を選択</div>
+      <input type="file" id="g_img_input" accept="image/*" onchange="previewGoodsImg(event)">
+      <img id="g_img_preview" class="img-preview" style="display:none">
+    </div>
+    <label>メモ</label><textarea id="g_note" style="min-height:60px"></textarea>
+    <button class="btn-save" onclick="saveGoods()">SAVE</button>
+  </div>
+</div>
+
+<!-- My Log -->
+<div class="modal-overlay" id="mLog">
+  <div class="modal">
+    <div class="modal-title">MY LOG <button class="modal-close" onclick="closeModal('mLog')">✕</button></div>
+    <label>公演名</label><input id="l_title" placeholder="Travis Japan LIVE TOUR 2025 武道館">
+    <div class="form-row">
+      <div><label>日付</label><input type="date" id="l_date"></div>
+      <div><label>会場</label><input id="l_venue" placeholder="日本武道館"></div>
+    </div>
+    <label>エリア</label><input id="l_area" placeholder="東京 / 大阪 / 福岡…">
+    <label>ツアー名（絞り込み用）</label><input id="l_tour" placeholder="LIVE TOUR 2025">
+    <label>座席</label><input id="l_seat" placeholder="アリーナ B-8列 34番">
+    <div class="form-row">
+      <div><label>連番相手</label><input id="l_partner" placeholder="@name"></div>
+      <div><label>利用名義</label><input id="l_meigi" placeholder="自分"></div>
+    </div>
+    <label>感想</label><textarea id="l_note" style="min-height:120px" placeholder="その日の気持ち、印象に残ったこと…"></textarea>
+    <label>コンサート以外（ご飯・ホテルなど）</label><textarea id="l_extra" style="min-height:80px"></textarea>
+    <label>Xレポ・メモ</label><textarea id="l_xrepo"></textarea>
+    <button class="btn-save" onclick="saveLog()">SAVE</button>
+  </div>
+</div>
+
+<!-- Edit Log -->
+<div class="modal-overlay" id="mEditLog">
+  <div class="modal">
+    <div class="modal-title">EDIT <button class="modal-close" onclick="closeModal('mEditLog')">✕</button></div>
+    <input type="hidden" id="el_id">
+    <label>公演名</label><input id="el_title">
+    <div class="form-row">
+      <div><label>日付</label><input type="date" id="el_date"></div>
+      <div><label>会場</label><input id="el_venue"></div>
+    </div>
+    <label>エリア</label><input id="el_area">
+    <label>ツアー名</label><input id="el_tour">
+    <label>座席</label><input id="el_seat">
+    <div class="form-row">
+      <div><label>連番相手</label><input id="el_partner"></div>
+      <div><label>利用名義</label><input id="el_meigi"></div>
+    </div>
+    <label>感想</label><textarea id="el_note" style="min-height:120px"></textarea>
+    <label>コンサート以外</label><textarea id="el_extra" style="min-height:80px"></textarea>
+    <label>Xレポ</label><textarea id="el_xrepo"></textarea>
+    <button class="btn-save" onclick="updateLog()">UPDATE</button>
+    <button class="btn-danger" onclick="deleteLog()">この記録を削除</button>
+  </div>
+</div>
+
+<!-- English -->
+<div class="modal-overlay" id="mEn">
+  <div class="modal">
+    <div class="modal-title">ENGLISH <button class="modal-close" onclick="closeModal('mEn')">✕</button></div>
+    <label>種別</label>
+    <select id="en_type">
+      <option value="yt">YouTube動画</option>
+      <option value="art">ネット記事</option>
+      <option value="pc">ポッドキャスト/その他</option>
+    </select>
+    <label>タイトル</label><input id="en_title" placeholder="Travis Japan — Billboard Interview">
+    <label>URL</label><input type="url" id="en_url" placeholder="https://...">
+    <label>学習メモ（フレーズ・単語など）</label><textarea id="en_note"></textarea>
+    <button class="btn-save" onclick="saveEn()">SAVE</button>
+  </div>
+</div>
+
+<!-- Expedition -->
+<div class="modal-overlay" id="mExp">
+  <div class="modal">
+    <div class="modal-title">遠征スポット <button class="modal-close" onclick="closeModal('mExp')">✕</button></div>
+    <label>エリア</label><input id="ex_area" placeholder="北海道 / 大阪 / 福岡…">
+    <label>スポット名</label><input id="ex_name" placeholder="〇〇ホテル">
+    <label>種別</label>
+    <select id="ex_type"><option>HOTEL</option><option>RESTAURANT</option><option>CAFE</option><option>SHOP</option><option>SIGHTSEEING</option><option>OTHER</option></select>
+    <label>メモ</label><textarea id="ex_note" placeholder="おすすめポイント、また行きたいか等"></textarea>
+    <button class="btn-save" onclick="saveExp()">SAVE</button>
+  </div>
+</div>
+
+<script>
+/* ── STARS ── */
+const stEl=document.getElementById('stars');
+for(let i=0;i<55;i++){const s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--dur',(3+Math.random()*5).toFixed(1)+'s');s.style.setProperty('--delay',(Math.random()*6).toFixed(1)+'s');s.style.setProperty('--mo',(0.15+Math.random()*0.5).toFixed(2));stEl.appendChild(s)}
+
+/* ── STORAGE ── */
+const K={tours:'tj3_tours',logs:'tj3_logs',en:'tj3_en',exp:'tj3_exp'};
+function load(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return[]}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+
+/* ── TABS ── */
+function switchTab(n,btn){
+  document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(e=>e.classList.remove('active'));
+  document.getElementById('tab-'+n).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ── MODAL ── */
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')})});
+
+/* ── UTILS ── */
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const DAY=['日','月','火','水','木','金','土'];
+function fmtFull(d){if(!d)return'';const dt=new Date(d+'T00:00:00');return`${dt.getFullYear()}.${String(dt.getMonth()+1).padStart(2,'0')}.${String(dt.getDate()).padStart(2,'0')}（${DAY[dt.getDay()]}）`}
+function fmtShort(d){if(!d)return'--/--';const dt=new Date(d+'T00:00:00');return`${String(dt.getMonth()+1).padStart(2,'0')}.${String(dt.getDate()).padStart(2,'0')}`}
+function today(){return new Date().toISOString().slice(0,10)}
+
+/* ══════════════════════════════════════
+   SCHEDULE
+══════════════════════════════════════ */
+let schView='list';
+function switchSchView(v){
+  schView=v;
+  document.getElementById('schListView').style.display=v==='list'?'block':'none';
+  document.getElementById('schCalView').style.display=v==='cal'?'block':'none';
+  document.getElementById('schListBtn').className='sch-tog-btn'+(v==='list'?' active':'');
+  document.getElementById('schCalBtn').className='sch-tog-btn'+(v==='cal'?' active':'');
+  if(v==='cal')renderCal();
+}
+
+function getSchEvents(){
+  // Merge tour venues into schedule events
+  const tours=load(K.tours);
+  const events=[];
+  tours.forEach(t=>{
+    (t.venues||[]).forEach(v=>{
+      events.push({date:v.date,title:t.name,venue:v.venue,type:t.type,tourId:t.id});
+    });
+  });
+  return events.sort((a,b)=>a.date>b.date?1:-1);
+}
+
+function renderScheduleList(){
+  const all=getSchEvents();
+  const td=today();
+  const upcoming=all.filter(e=>e.date>=td);
+  const past=all.filter(e=>e.date<td).reverse();
+
+  function renderItems(arr,el){
+    if(!arr.length){el.innerHTML=`<div class="sch-empty">公演なし</div>`;return;}
+    let lastMonth='';
+    el.innerHTML=arr.map(e=>{
+      const dt=new Date(e.date+'T00:00:00');
+      const mKey=`${dt.getFullYear()}-${dt.getMonth()}`;
+      let divider='';
+      if(mKey!==lastMonth){lastMonth=mKey;divider=`<div class="sch-divider">${dt.getFullYear()} / ${MON[dt.getMonth()]}</div>`;}
+      return`${divider}<div class="sch-list-item">
+        <div class="sch-date-block">
+          <div class="sch-date-m">${MON[dt.getMonth()]}</div>
+          <div class="sch-date-d">${dt.getDate()}</div>
+          <div class="sch-date-day">${DAY[dt.getDay()]}</div>
+        </div>
+        <div class="sch-info">
+          <div class="sch-title">${esc(e.title)}</div>
+          <div class="sch-venue">${esc(e.venue||'')}</div>
+        </div>
+        <div class="badge ${e.type==='stage'?'stage':''}${e.date>=td?' upcoming':''}">${e.type==='stage'?'STAGE':'CONCERT'}</div>
+      </div>`;
+    }).join('');
+  }
+  renderItems(upcoming,document.getElementById('schUpcoming'));
+  renderItems(past,document.getElementById('schPast'));
+}
+
+/* ── CALENDAR ── */
+let calY=new Date().getFullYear(),calM=new Date().getMonth();
+function chMon(d){calM+=d;if(calM>11){calM=0;calY++;}if(calM<0){calM=11;calY--;}renderCal();}
+
+function renderCal(){
+  document.getElementById('calLbl').textContent=`${calY} / ${MON[calM]}`;
+  const evs=getSchEvents();
+  const first=new Date(calY,calM,1).getDay();
+  const last=new Date(calY,calM+1,0).getDate();
+  const prev=new Date(calY,calM,0).getDate();
+  const days=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  let html=days.map(d=>`<div class="cal-dl">${d}</div>`).join('');
+  function evsOn(d){return evs.filter(e=>{const dt=new Date(e.date+'T00:00:00');return dt.getFullYear()===calY&&dt.getMonth()===calM&&dt.getDate()===d;})}
+  for(let i=0;i<first;i++)html+=`<div class="cal-day other"><div class="cal-dn">${prev-first+1+i}</div></div>`;
+  for(let d=1;d<=last;d++){
+    const ev=evsOn(d);const has=ev.length>0;
+    const dots=ev.map(e=>`<div class="cal-dot ${e.type==='stage'?'stage':''}"></div>`).join('');
+    const mini=ev.length?`<div class="cal-ev-mini">${esc(ev[0].title)}</div>`:'';
+    html+=`<div class="cal-day ${has?'has-ev':''}" ${has?`onclick="showCalDay(${calY},${calM},${d})"`:''}>
+      <div class="cal-dn">${d}</div>
+      <div class="cal-dots">${dots}</div>${mini}
+    </div>`;
+  }
+  const rem=(7-(first+last)%7)%7;
+  for(let i=1;i<=rem;i++)html+=`<div class="cal-day other"><div class="cal-dn">${i}</div></div>`;
+  document.getElementById('calGrid').innerHTML=html;
+  document.getElementById('calDayDetail').innerHTML='';
+}
+
+function showCalDay(y,m,d){
+  const evs=getSchEvents().filter(e=>{const dt=new Date(e.date+'T00:00:00');return dt.getFullYear()===y&&dt.getMonth()===m&&dt.getDate()===d;});
+  document.getElementById('calDayDetail').innerHTML=evs.map(e=>`
+    <div class="sch-list-item" style="margin-top:6px">
+      <div class="sch-date-block"><div class="sch-date-m">${MON[m]}</div><div class="sch-date-d">${d}</div><div class="sch-date-day">${DAY[new Date(y,m,d).getDay()]}</div></div>
+      <div class="sch-info"><div class="sch-title">${esc(e.title)}</div><div class="sch-venue">${esc(e.venue||'')}</div></div>
+      <div class="badge ${e.type==='stage'?'stage':''}">${e.type==='stage'?'STAGE':'CONCERT'}</div>
+    </div>`).join('');
+}
+
+/* ══════════════════════════════════════
+   TOUR
+══════════════════════════════════════ */
+function saveTour(){
+  const name=document.getElementById('t_name').value.trim();if(!name)return;
+  const arr=load(K.tours);
+  arr.unshift({id:uid(),name,year:document.getElementById('t_year').value,type:document.getElementById('t_type').value,note:document.getElementById('t_note').value,venues:[],setlist:[],goods:[]});
+  save(K.tours,arr);renderTours();renderScheduleList();closeModal('mTour');
+  ['t_name','t_year','t_note'].forEach(i=>document.getElementById(i).value='');
+}
+
+let curTourId=null;
+function openAddVenue(tid){curTourId=tid;document.getElementById('v_tourId').value=tid;openModal('mVenue')}
+function saveVenue(){
+  const tid=document.getElementById('v_tourId').value;
+  const venue=document.getElementById('v_venue').value.trim();if(!venue)return;
+  const arr=load(K.tours);const t=arr.find(x=>x.id===tid);if(!t)return;
+  t.venues=t.venues||[];
+  t.venues.push({id:uid(),date:document.getElementById('v_date').value,venue,note:document.getElementById('v_note').value});
+  t.venues.sort((a,b)=>a.date>b.date?1:-1);
+  save(K.tours,arr);renderTours();renderScheduleList();closeModal('mVenue');
+  ['v_date','v_venue','v_note'].forEach(i=>document.getElementById(i).value='');
+}
+
+function openEditSetlist(tid){curTourId=tid;document.getElementById('sl_tourId').value=tid;
+  const arr=load(K.tours);const t=arr.find(x=>x.id===tid);
+  document.getElementById('sl_songs').value=(t&&t.setlist||[]).join('\n');
+  openModal('mSetlist');
+}
+function saveSetlist(){
+  const tid=document.getElementById('sl_tourId').value;
+  const songs=document.getElementById('sl_songs').value.split('\n').filter(s=>s.trim());
+  const arr=load(K.tours);const t=arr.find(x=>x.id===tid);if(!t)return;
+  t.setlist=songs;save(K.tours,arr);renderTours();closeModal('mSetlist');
+}
+
+function openAddGoods(tid){curTourId=tid;document.getElementById('g_tourId').value=tid;openModal('mGoods')}
+let goodsImgData='';
+function previewGoodsImg(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=r=>{goodsImgData=r.result;const prev=document.getElementById('g_img_preview');prev.src=r.result;prev.style.display='block'};
+  reader.readAsDataURL(file);
+}
+function saveGoods(){
+  const tid=document.getElementById('g_tourId').value;
+  const name=document.getElementById('g_name').value.trim();if(!name)return;
+  const arr=load(K.tours);const t=arr.find(x=>x.id===tid);if(!t)return;
+  t.goods=t.goods||[];
+  t.goods.push({id:uid(),name,price:document.getElementById('g_price').value,img:goodsImgData,note:document.getElementById('g_note').value});
+  save(K.tours,arr);renderTours();closeModal('mGoods');
+  ['g_name','g_price','g_note'].forEach(i=>document.getElementById(i).value='');
+  goodsImgData='';document.getElementById('g_img_preview').style.display='none';document.getElementById('g_img_input').value='';
+}
+
+function renderTours(){
+  const arr=load(K.tours);const el=document.getElementById('tourList');
+  if(!arr.length){el.innerHTML=`<div style="text-align:center;padding:32px;font-size:12px;color:var(--text-d)">まだツアーはありません</div>`;return;}
+  el.innerHTML=arr.map(t=>{
+    const venues=t.venues||[];const goods=t.goods||[];const setlist=t.setlist||[];
+    return`<div class="tour-card">
+      <div class="tour-hd" onclick="toggleTour('tb_${t.id}','ch_${t.id}')">
+        <div>
+          <div class="tour-name">${esc(t.name)}</div>
+          <div class="tour-sub">${t.year||''}　${t.type==='stage'?'舞台':'コンサート'}　${venues.length}会場</div>
+        </div>
+        <div class="chevron" id="ch_${t.id}">▼</div>
+      </div>
+      <div class="tour-body" id="tb_${t.id}">
+        <!-- Venues -->
+        <div class="tour-section">
+          <div class="tour-section-title">会場 / 日程</div>
+          ${venues.length?venues.map(v=>`<div class="venue-row"><div class="venue-date">${fmtShort(v.date)}</div><div class="venue-name">${esc(v.venue)}</div></div>`).join(''):'<div style="font-size:12px;color:var(--text-d);padding:4px 0">まだ会場がありません</div>'}
+          <button class="btn-add" style="margin-top:10px;margin-bottom:0" onclick="openAddVenue('${t.id}')">＋ 会場を追加</button>
+        </div>
+        <!-- Setlist -->
+        <div class="tour-section">
+          <div class="tour-section-title">セットリスト</div>
+          ${setlist.length?`<ol class="setlist-ol">${setlist.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:'<div style="font-size:12px;color:var(--text-d);padding:4px 0">まだセトリがありません</div>'}
+          <button class="btn-add" style="margin-top:10px;margin-bottom:0" onclick="openEditSetlist('${t.id}')">✎ セトリを編集</button>
+        </div>
+        <!-- Goods -->
+        <div class="tour-section" style="border-bottom:none">
+          <div class="tour-section-title">グッズ</div>
+          ${goods.length?`<div class="goods-grid">${goods.map(g=>`<div class="goods-card">${g.img?`<img src="${g.img}" class="goods-img" alt="">`:`<div class="goods-img-placeholder">🎁</div>`}<div class="goods-info"><div class="goods-name">${esc(g.name)}</div>${g.price?`<div class="goods-price">${esc(g.price)}</div>`:''}</div></div>`).join('')}</div>`:'<div style="font-size:12px;color:var(--text-d);padding:4px 0">まだグッズがありません</div>'}
+          <button class="btn-add" style="margin-top:10px;margin-bottom:0" onclick="openAddGoods('${t.id}')">＋ グッズを追加</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleTour(bid,cid){const b=document.getElementById(bid);const c=document.getElementById(cid);const o=b.classList.contains('open');b.classList.toggle('open',!o);c.classList.toggle('open',!o);}
+
+/* ══════════════════════════════════════
+   MY LOG
+══════════════════════════════════════ */
+let logFilter={type:'all',value:''};
+
+function saveLog(){
+  const title=document.getElementById('l_title').value.trim();if(!title)return;
+  const arr=load(K.logs);
+  arr.unshift({id:uid(),title,date:document.getElementById('l_date').value,venue:document.getElementById('l_venue').value,area:document.getElementById('l_area').value,tour:document.getElementById('l_tour').value,seat:document.getElementById('l_seat').value,partner:document.getElementById('l_partner').value,meigi:document.getElementById('l_meigi').value,note:document.getElementById('l_note').value,extra:document.getElementById('l_extra').value,xrepo:document.getElementById('l_xrepo').value});
+  save(K.logs,arr);renderLogs();buildFilters();closeModal('mLog');
+  ['l_title','l_date','l_venue','l_area','l_tour','l_seat','l_partner','l_meigi','l_note','l_extra','l_xrepo'].forEach(i=>document.getElementById(i).value='');
+}
+
+function buildFilters(){
+  const arr=load(K.logs);
+  const tours=[...new Set(arr.map(l=>l.tour).filter(Boolean))];
+  const months=[...new Set(arr.map(l=>{if(!l.date)return'';const d=new Date(l.date+'T00:00:00');return`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}`}).filter(Boolean))].sort().reverse();
+  const areas=[...new Set(arr.map(l=>l.area).filter(Boolean))];
+
+  // Primary filters
+  document.getElementById('logFilters').innerHTML=
+    `<button class="filter-chip ${logFilter.type==='all'?'active':''}" onclick="applyFilter('all','',this)">すべて</button>`+
+    `<button class="filter-chip ${logFilter.type==='tour'?'active':''}" onclick="showSubFilter('tour')">ツアー別</button>`+
+    `<button class="filter-chip ${logFilter.type==='month'?'active':''}" onclick="showSubFilter('month')">月別</button>`+
+    `<button class="filter-chip ${logFilter.type==='area'?'active':''}" onclick="showSubFilter('area')">場所別</button>`;
+
+  // Sub filters
+  const subEl=document.getElementById('logFilterSub');subEl.innerHTML='';
+  if(logFilter.type==='tour')subEl.innerHTML=tours.map(v=>`<button class="filter-chip ${logFilter.value===v?'active':''}" onclick="applyFilter('tour','${v}',this)">${v}</button>`).join('');
+  else if(logFilter.type==='month')subEl.innerHTML=months.map(v=>`<button class="filter-chip ${logFilter.value===v?'active':''}" onclick="applyFilter('month','${v}',this)">${v}</button>`).join('');
+  else if(logFilter.type==='area')subEl.innerHTML=areas.map(v=>`<button class="filter-chip ${logFilter.value===v?'active':''}" onclick="applyFilter('area','${v}',this)">${v}</button>`).join('');
+}
+
+function showSubFilter(type){logFilter={type,value:''};buildFilters();renderLogs();}
+function applyFilter(type,value,btn){logFilter={type,value};buildFilters();renderLogs();}
+
+function renderLogs(){
+  let arr=load(K.logs);
+  if(logFilter.type==='tour'&&logFilter.value)arr=arr.filter(l=>l.tour===logFilter.value);
+  else if(logFilter.type==='month'&&logFilter.value)arr=arr.filter(l=>{if(!l.date)return false;const d=new Date(l.date+'T00:00:00');return`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}`===logFilter.value;});
+  else if(logFilter.type==='area'&&logFilter.value)arr=arr.filter(l=>l.area===logFilter.value);
+  const el=document.getElementById('logList');
+  if(!arr.length){el.innerHTML=`<div style="text-align:center;padding:32px;font-size:12px;color:var(--text-d)">記録がありません</div>`;return;}
+  el.innerHTML=arr.map(l=>`
+    <div class="log-item" onclick="openLogDetail('${l.id}')">
+      <div class="log-top">
+        <div><div class="log-title">${esc(l.title)}</div><div class="log-meta">${fmtFull(l.date)}${l.venue?' — '+esc(l.venue):''}</div></div>
+      </div>
+      ${l.note?`<div class="log-preview">${esc(l.note)}</div>`:''}
+      <div class="tags">
+        ${l.tour?`<span class="tag">${esc(l.tour)}</span>`:''}
+        ${l.area?`<span class="tag">${esc(l.area)}</span>`:''}
+        ${l.partner?`<span class="tag">連番: ${esc(l.partner)}</span>`:''}
+      </div>
+    </div>`).join('');
+}
+
+/* ── DETAIL ── */
+let curLogId=null;
+function openLogDetail(id){
+  curLogId=id;
+  const arr=load(K.logs);const l=arr.find(x=>x.id===id);if(!l)return;
+  document.getElementById('detailTitle').textContent=l.venue||l.title||'記録詳細';
+  let html='';
+  html+=`<div class="d-sec"><div class="d-sec-lbl">INFO</div><div class="d-meta-grid">
+    <div class="d-meta"><div class="d-meta-k">DATE</div><div class="d-meta-v">${fmtFull(l.date)}</div></div>
+    <div class="d-meta"><div class="d-meta-k">VENUE</div><div class="d-meta-v">${esc(l.venue||'—')}</div></div>
+    ${l.seat?`<div class="d-meta"><div class="d-meta-k">SEAT</div><div class="d-meta-v">${esc(l.seat)}</div></div>`:''}
+    ${l.partner?`<div class="d-meta"><div class="d-meta-k">連番</div><div class="d-meta-v">${esc(l.partner)}</div></div>`:''}
+    ${l.meigi?`<div class="d-meta"><div class="d-meta-k">名義</div><div class="d-meta-v">${esc(l.meigi)}</div></div>`:''}
+    ${l.area?`<div class="d-meta"><div class="d-meta-k">AREA</div><div class="d-meta-v">${esc(l.area)}</div></div>`:''}
+  </div></div>`;
+  if(l.note)html+=`<div class="d-sec"><div class="d-sec-lbl">感想・レポ</div><div class="d-text">${esc(l.note)}</div></div>`;
+  if(l.extra)html+=`<div class="d-sec"><div class="d-sec-lbl">コンサート以外</div><div class="d-text">${esc(l.extra)}</div></div>`;
+  if(l.xrepo)html+=`<div class="d-sec"><div class="d-sec-lbl">Xレポ・メモ</div><div class="xrepo-box">${esc(l.xrepo)}</div></div>`;
+  document.getElementById('detailBody').innerHTML=html;
+  document.getElementById('detailView').classList.add('open');
+  document.getElementById('detailView').scrollTop=0;
+}
+function closeDetail(){document.getElementById('detailView').classList.remove('open')}
+function openEditDetail(){
+  const arr=load(K.logs);const l=arr.find(x=>x.id===curLogId);if(!l)return;
+  document.getElementById('el_id').value=l.id;
+  ['title','date','venue','area','tour','seat','partner','meigi','note','extra','xrepo'].forEach(f=>{const el=document.getElementById('el_'+f);if(el)el.value=l[f]||'';});
+  openModal('mEditLog');
+}
+function updateLog(){
+  const id=document.getElementById('el_id').value;
+  const arr=load(K.logs);const idx=arr.findIndex(x=>x.id===id);if(idx<0)return;
+  ['title','date','venue','area','tour','seat','partner','meigi','note','extra','xrepo'].forEach(f=>{arr[idx][f]=document.getElementById('el_'+f).value;});
+  save(K.logs,arr);closeModal('mEditLog');openLogDetail(id);buildFilters();renderLogs();
+}
+function deleteLog(){
+  if(!confirm('この記録を削除しますか？'))return;
+  const id=document.getElementById('el_id').value;
+  const arr=load(K.logs).filter(x=>x.id!==id);
+  save(K.logs,arr);closeModal('mEditLog');closeDetail();buildFilters();renderLogs();
+}
+
+/* ══════════════════════════════════════
+   ENGLISH
+══════════════════════════════════════ */
+function saveEn(){
+  const title=document.getElementById('en_title').value.trim();if(!title)return;
+  const arr=load(K.en);
+  arr.unshift({id:uid(),type:document.getElementById('en_type').value,title,url:document.getElementById('en_url').value,note:document.getElementById('en_note').value});
+  save(K.en,arr);renderEn();closeModal('mEn');
+  ['en_title','en_url','en_note'].forEach(i=>document.getElementById(i).value='');
+}
+function renderEn(){
+  const arr=load(K.en);const el=document.getElementById('enList');
+  if(!arr.length){el.innerHTML=`<div style="text-align:center;padding:32px;font-size:12px;color:var(--text-d)">まだありません</div>`;return;}
+  const lbl={yt:'▶ YouTube動画',art:'■ ネット記事',pc:'◆ その他'};
+  el.innerHTML=arr.map(i=>`<div class="en-card">
+    <div class="en-type ${i.type}">${lbl[i.type]||i.type}</div>
+    <div class="en-title">${esc(i.title)}</div>
+    ${i.note?`<div class="en-note">${esc(i.note)}</div>`:''}
+    ${i.url?`<div class="en-url">${esc(i.url)}</div>`:''}
+  </div>`).join('');
+}
+
+/* ══════════════════════════════════════
+   EXPEDITION
+══════════════════════════════════════ */
+function saveExp(){
+  const area=document.getElementById('ex_area').value.trim();const name=document.getElementById('ex_name').value.trim();
+  if(!area||!name)return;
+  const arr=load(K.exp);let a=arr.find(x=>x.area===area);
+  if(!a){a={area,spots:[]};arr.push(a);}
+  a.spots.unshift({id:uid(),name,type:document.getElementById('ex_type').value,note:document.getElementById('ex_note').value});
+  save(K.exp,arr);renderExp();closeModal('mExp');
+  ['ex_area','ex_name','ex_note'].forEach(i=>document.getElementById(i).value='');
+}
+function renderExp(){
+  const arr=load(K.exp);const el=document.getElementById('expList');
+  if(!arr.length){el.innerHTML=`<div style="text-align:center;padding:32px;font-size:12px;color:var(--text-d)">まだありません</div>`;return;}
+  el.innerHTML=arr.map(a=>`<div class="area-card">
+    <div class="area-hd" onclick="toggleArea('ab_${a.area.replace(/[\s\/]/g,'_')}','achv_${a.area.replace(/[\s\/]/g,'_')}')">
+      <div><div class="area-name">${esc(a.area)}</div><div class="area-count">${a.spots.length}件</div></div>
+      <div class="chevron" id="achv_${a.area.replace(/[\s\/]/g,'_')}">▼</div>
+    </div>
+    <div class="area-body" id="ab_${a.area.replace(/[\s\/]/g,'_')}">
+      ${a.spots.map(s=>`<div class="spot-card"><div class="spot-type">${esc(s.type)}</div><div class="spot-name">${esc(s.name)}</div>${s.note?`<div class="spot-detail">${esc(s.note)}</div>`:''}</div>`).join('')}
+    </div>
+  </div>`).join('');
+}
+function toggleArea(bid,cid){const b=document.getElementById(bid);const c=document.getElementById(cid);const o=b.classList.contains('open');b.classList.toggle('open',!o);if(c)c.classList.toggle('open',!o);}
+
+/* ── INIT ── */
+// (moved to Gist init below)
+
+/* ── SAMPLE DATA ── */
+if(!load(K.tours).length){
+  const tid=uid();
+  save(K.tours,[{id:tid,name:'TRAVIS JAPAN LIVE TOUR 2025',year:'2025',type:'concert',note:'',
+    venues:[
+      {id:uid(),date:'2025-05-24',venue:'日本武道館',note:''},
+      {id:uid(),date:'2025-05-25',venue:'日本武道館',note:''},
+      {id:uid(),date:'2025-06-07',venue:'大阪城ホール',note:''},
+      {id:uid(),date:'2025-06-08',venue:'大阪城ホール',note:''}
+    ],
+    setlist:['Gimme Gimme','Candy Kiss','JUST DANCE!','I\'ll be there','〜MC〜','Show Time'],
+    goods:[{id:uid(),name:'ツアーパンフレット',price:'¥3,500',img:'',note:''},{id:uid(),name:'うちわ（松倉）',price:'¥1,000',img:'',note:''}]
+  }]);
+  renderTours();renderScheduleList();
+}
+if(!load(K.logs).length){
+  save(K.logs,[{id:uid(),title:'Travis Japan LIVE TOUR 2025',date:'2025-05-24',venue:'日本武道館',area:'東京',tour:'LIVE TOUR 2025',seat:'アリーナ B-8列 34番',partner:'@__name__',meigi:'自分',note:'めちゃくちゃよかった…！松倉くんのダンスが神すぎて泣いた。開幕のGimme Gimmeから涙が止まらなかった。また絶対行きたい。',extra:'終演後に渋谷の焼肉屋さんで連番相手と打ち上げ！最高だった。ホテルは品川に取ってたので帰りもラク。',xrepo:''}]);
+  buildFilters();renderLogs();
+}
+
+  // === SECRET GUARD ===
+  const SECRET = "bloom7";
+  const SECRET_KEY = "travis_japan_secret_ok";
+  function checkSecret() {
+    if (localStorage.getItem(SECRET_KEY) === "1") return true;
+    const p = new URLSearchParams(window.location.search);
+    if (p.get("secret") === SECRET) {
+      localStorage.setItem(SECRET_KEY, "1");
+      window.history.replaceState({}, "", window.location.pathname);
+      return true;
+    }
+    return false;
+  }
+
+  // === GIST SYNC ===
+  const GIST_ID    = "5d6fd6339798fe5b0ecb717074dc3a94";
+  const GIST_TOKEN = "";
+  const GIST_FILE  = "tj-data.json";
+
+  async function loadFromGist() {
+    try {
+      const res = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
+        headers: { Authorization: `token ${GIST_TOKEN}` }
+      });
+      const json = await res.json();
+      const content = json.files?.[GIST_FILE]?.content;
+      if (content) return JSON.parse(content);
+    } catch(e) {}
+    return null;
+  }
+
+  async function saveToGist(data) {
+    try {
+      await fetch(`https://api.github.com/gists/${GIST_ID}`, {
+        method: "PATCH",
+        headers: { Authorization: `token ${GIST_TOKEN}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ files: { [GIST_FILE]: { content: JSON.stringify(data) } } })
+      });
+    } catch(e) {}
+  }
+
+  // Override load/save to use Gist with localStorage fallback
+  const _origLoad = load;
+  const _origSave = save;
+  let _gistCache = null;
+
+  async function initGist() {
+    const data = await loadFromGist();
+    if (data) {
+      _gistCache = data;
+      Object.keys(data).forEach(k => localStorage.setItem(k, JSON.stringify(data[k])));
+    }
+  }
+
+  const _origSaveOverride = save;
+  window._saveToGistDebounced = (() => {
+    let t;
+    return () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const allData = {};
+        Object.values(K).forEach(k => {
+          const v = localStorage.getItem(k);
+          if (v) try { allData[k] = JSON.parse(v); } catch(e) {}
+        });
+        saveToGist(allData);
+      }, 1500);
+    };
+  })();
+
+  const _origSaveFn = save;
+  function save(key, val) {
+    _origSaveFn(key, val);
+    window._saveToGistDebounced();
+  }
+
+  // Secret check + init
+  if (!checkSecret()) {
+    document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#888">アクセスできません</div>';
+  } else {
+    initGist().then(() => {
+      renderScheduleList(); renderTours(); buildFilters(); renderLogs(); renderEn(); renderExp();
+    });
+  }
+
+</script>
+</body>
+</html>
