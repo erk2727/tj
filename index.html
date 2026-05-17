@@ -815,15 +815,30 @@ function toggleArea(bid,cid){const b=document.getElementById(bid);const c=docume
 /* ── SAMPLE DATA ── */
 if(!load(K.tours).length){
   const tid=uid();
-  save(K.tours,[{id:tid,name:'TRAVIS JAPAN LIVE TOUR 2025',year:'2025',type:'concert',note:'',
+  save(K.tours,[{id:tid,name:"Travis Japan Concert Tour 2026 's travelers",year:'2026',type:'concert',note:'チケット：FC会員9,800円 / 一般10,300円　グッズ：パンフレット2,500円',
     venues:[
-      {id:uid(),date:'2025-05-24',venue:'日本武道館',note:''},
-      {id:uid(),date:'2025-05-25',venue:'日本武道館',note:''},
-      {id:uid(),date:'2025-06-07',venue:'大阪城ホール',note:''},
-      {id:uid(),date:'2025-06-08',venue:'大阪城ホール',note:''}
+      {id:uid(),date:'2026-01-04',venue:'横浜アリーナ',note:'18:00'},
+      {id:uid(),date:'2026-01-05',venue:'横浜アリーナ',note:'18:00'},
+      {id:uid(),date:'2026-01-06',venue:'横浜アリーナ',note:'13:30 / 18:00'},
+      {id:uid(),date:'2026-01-07',venue:'横浜アリーナ',note:'13:30 / 18:00'},
+      {id:uid(),date:'2026-02-07',venue:'サンドーム福井',note:'12:30 / 17:00'},
+      {id:uid(),date:'2026-02-08',venue:'サンドーム福井',note:'13:00'},
+      {id:uid(),date:'2026-02-21',venue:'北海道立総合体育センター',note:'13:00 / 17:30'},
+      {id:uid(),date:'2026-02-22',venue:'北海道立総合体育センター',note:'13:30'},
+      {id:uid(),date:'2026-03-11',venue:'日本ガイシ スポーツプラザ ガイシホール',note:'13:30(追加) / 18:00'},
+      {id:uid(),date:'2026-03-12',venue:'日本ガイシ スポーツプラザ ガイシホール',note:'13:30 / 18:00'},
+      {id:uid(),date:'2026-03-27',venue:'大阪城ホール',note:'18:00'},
+      {id:uid(),date:'2026-03-28',venue:'大阪城ホール',note:'13:00 / 17:30'},
+      {id:uid(),date:'2026-04-25',venue:'エコパアリーナ',note:'13:00 / 17:30'},
+      {id:uid(),date:'2026-04-26',venue:'エコパアリーナ',note:'15:00'},
+      {id:uid(),date:'2026-05-05',venue:'マリンメッセ福岡A館',note:'18:00'},
+      {id:uid(),date:'2026-05-06',venue:'マリンメッセ福岡A館',note:'13:00 / 17:30'},
+      {id:uid(),date:'2026-05-22',venue:'ららアリーナ東京ベイ',note:'18:00'},
+      {id:uid(),date:'2026-05-23',venue:'ららアリーナ東京ベイ',note:'13:00 / 17:30'},
+      {id:uid(),date:'2026-05-24',venue:'ららアリーナ東京ベイ',note:'13:00 / 17:30'}
     ],
-    setlist:['Gimme Gimme','Candy Kiss','JUST DANCE!','I\'ll be there','〜MC〜','Show Time'],
-    goods:[{id:uid(),name:'ツアーパンフレット',price:'¥3,500',img:'',note:''},{id:uid(),name:'うちわ（松倉）',price:'¥1,000',img:'',note:''}]
+    setlist:[],
+    goods:[{id:uid(),name:'パンフレット',price:'¥2,500',img:'',note:''}]
   }]);
   renderTours();renderScheduleList();
 }
@@ -873,20 +888,7 @@ if(!load(K.logs).length){
     } catch(e) {}
   }
 
-  // Override load/save to use Gist with localStorage fallback
-  const _origLoad = load;
-  const _origSave = save;
-  let _gistCache = null;
-
-  async function initGist() {
-    const data = await loadFromGist();
-    if (data) {
-      _gistCache = data;
-      Object.keys(data).forEach(k => localStorage.setItem(k, JSON.stringify(data[k])));
-    }
-  }
-
-  const _origSaveOverride = save;
+  // Gist自動保存（デバウンス）
   window._saveToGistDebounced = (() => {
     let t;
     return () => {
@@ -902,10 +904,18 @@ if(!load(K.logs).length){
     };
   })();
 
-  const _origSaveFn = save;
-  function save(key, val) {
-    _origSaveFn(key, val);
+  // localStorageのsetItemをパッチしてGistに自動同期
+  const _origSetItem = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(key, value) {
+    _origSetItem(key, value);
     window._saveToGistDebounced();
+  };
+
+  async function initGist() {
+    const data = await loadFromGist();
+    if (data) {
+      Object.keys(data).forEach(k => _origSetItem(k, JSON.stringify(data[k])));
+    }
   }
 
   // Secret check + init
